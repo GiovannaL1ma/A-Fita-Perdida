@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Fita Perdida— Arquivo de Documentários</title>
+
+    <!-- Google Fonts: tipografia vintage sofisticada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+
+    <!-- ░░░ RUÍDO / GRAIN OVERLAY ░░░ -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- ░░░ CABEÇALHO ░░░ -->
+    <header class="site-header">
+        <div class="header-inner">
+
+        <!-- Ornamento superior -->
+        <div class="ornament-line" aria-hidden="true">
+            <span class="ornament-symbol">✦</span>
+            <span class="ornament-rule"></span>
+            <span class="ornament-symbol">✦</span>
+        </div>
+
+        <!-- Logotipo / Título principal -->
+        <div class="logo-block">
+            <p class="logo-eyebrow">— Arquivo Cinematográfico —</p>
+            <h1 class="logo-title">A Fita Perdida</h1>
+            <p class="logo-subtitle"><em>Documentários Raros &amp; Clássicos</em></p>
+        </div>
+
+        <!-- Ornamento inferior -->
+        <div class="ornament-line" aria-hidden="true">
+            <span class="ornament-symbol">✦</span>
+            <span class="ornament-rule"></span>
+            <span class="ornament-symbol">✦</span>
+        </div>
+
+        <!-- Barra de pesquisa -->
+        <div class="search-wrapper">
+            <label for="search-input" class="sr-only">Pesquisar documentários</label>
+            <div class="search-field">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+                id="search-input"
+                type="search"
+                class="search-input"
+                placeholder="Buscar por título, ano ou categoria…"
+                autocomplete="off"
+            />
+            </div>
+        </div>
+
+        <!-- Filtros de categoria -->
+        <nav class="filter-nav" aria-label="Filtrar por categoria">
+            <button class="filter-btn active" data-genre="all">Todos</button>
+            <button class="filter-btn" data-genre="documentary">Documentário</button>
+            <button class="filter-btn" data-genre="history">História</button>
+            <button class="filter-btn" data-genre="science">Ciência</button>
+            <button class="filter-btn" data-genre="nature">Natureza</button>
+            <button class="filter-btn" data-genre="biography">Biografia</button>
+        </nav>
+
+        </div>
+    </header>
+
+    <!-- ░░░ CONTEÚDO PRINCIPAL ░░░ -->
+    <main class="main-content">
+
+        <!-- Estado de carregamento -->
+        <div class="loading-state" id="loading" aria-live="polite">
+        <div class="projector-reel" aria-hidden="true">
+            <div class="reel-outer">
+            <div class="reel-inner">
+                <div class="reel-spoke"></div>
+                <div class="reel-spoke"></div>
+                <div class="reel-spoke"></div>
+                <div class="reel-spoke"></div>
+            </div>
+            </div>
+        </div>
+        <p class="loading-text">Consultando o arquivo…</p>
+        </div>
+
+        <!-- Estado de erro -->
+        <div class="error-state hidden" id="error" aria-live="assertive">
+        <p class="error-icon" aria-hidden="true">⧖</p>
+        <p class="error-title">Arquivo indisponível</p>
+        <p class="error-msg" id="error-msg">Não foi possível carregar os documentários.</p>
+        <button class="retry-btn" id="retry-btn">Tentar novamente</button>
+        </div>
+
+        <!-- Grade de cards -->
+        <section class="gallery-section">
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="cards-grid" id="cards-grid" role="list"></div>
+        </section>
+
+        <!-- Estado vazio (sem resultados) -->
+        <div class="empty-state hidden" id="empty">
+        <p class="empty-icon" aria-hidden="true">⌖</p>
+        <p class="empty-title">Nenhum registro encontrado</p>
+        <p class="empty-msg">Tente outros termos de busca ou categoria.</p>
+        </div>
+
+    </main>
+
+    <!-- ░░░ MODAL DE DETALHES ░░░ -->
+    <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-frame">
+        <button class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>
+
+        <!-- Faixa de filme decorativa -->
+        <div class="film-strip top" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="modal-body" id="modal-body">
+            <!-- Preenchido via JavaScript -->
+        </div>
+
+        <div class="film-strip bottom" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+        </div>
+    </div>
+
+    <!-- ░░░ RODAPÉ ░░░ -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+        <div class="ornament-line" aria-hidden="true">
+            <span class="ornament-symbol">✦</span>
+            <span class="ornament-rule"></span>
+            <span class="ornament-symbol">✦</span>
+        </div>
+        <p class="footer-text">
+            <em>Cinemateca</em> — preservando a memória do cinema documental
+            <br />
+            <small>Dados fornecidos pela API pública <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a></small>
+        </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    </body>
+    </html>
